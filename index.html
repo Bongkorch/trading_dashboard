@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หุ้นวอทช์ · Dashboard สัญญาณหุ้น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0118;
+    --bg-2:#10002b;
+    --surface:#190a36;
+    --surface-2:#1f0d44;
+    --line:#34165f;
+    --purple:#5a189a;
+    --purple-bright:#9d4edd;
+    --purple-glow:#7b2cbf;
+    --green:#2bf598;
+    --green-dim:rgba(43,245,152,.14);
+    --red:#ff476f;
+    --red-dim:rgba(255,71,111,.14);
+    --line-green:#06c755;
+    --text:#ece4fb;
+    --text-mut:#9d8bc4;
+    --text-faint:#6b5a8f;
+    --nav-h:80px;
+    --tab-h:60px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 500px at 80% -10%, rgba(90,24,154,.22), transparent 60%),
+      radial-gradient(900px 600px at -5% 110%, rgba(123,44,191,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:"JetBrains Mono",monospace;font-feature-settings:"tnum"}
+
+  /* ---------- NAV ---------- */
+  nav{
+    height:var(--nav-h);
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 28px;
+    background:linear-gradient(180deg, rgba(25,10,54,.92), rgba(16,0,43,.82));
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(14px);
+  }
+  .brand{display:flex;align-items:center;gap:13px}
+  .logo{
+    width:46px;height:46px;border-radius:13px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--purple-glow),var(--purple));
+    box-shadow:0 0 22px rgba(123,44,191,.55), inset 0 1px 0 rgba(255,255,255,.25);
+    font-family:"Kanit";font-weight:700;font-size:20px;color:#fff;
+  }
+  .brand-name{font-family:"Kanit";font-weight:600;font-size:21px;letter-spacing:.3px;line-height:1}
+  .brand-name span{color:var(--purple-bright)}
+  .brand-sub{font-size:11px;color:var(--text-faint);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+  .clock-label{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-faint);letter-spacing:1.5px;text-transform:uppercase}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .clock-time{font-size:15px;font-weight:500;color:var(--text)}
+  .btn{
+    font-family:"IBM Plex Sans Thai";font-size:13.5px;font-weight:500;
+    padding:9px 17px;border-radius:10px;cursor:pointer;border:1px solid var(--line);
+    background:transparent;color:var(--text);display:inline-flex;align-items:center;gap:7px;
+    transition:.18s;
+  }
+  .btn:hover{border-color:var(--purple-bright);background:rgba(123,44,191,.14)}
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:linear-gradient(135deg,var(--purple-glow),var(--purple));border-color:transparent;box-shadow:0 4px 16px rgba(90,24,154,.45)}
+  .btn-primary:hover{filter:brightness(1.12);background:linear-gradient(135deg,var(--purple-glow),var(--purple))}
+
+  /* ---------- TABS ---------- */
+  .tabbar{
+    height:var(--tab-h);
+    display:flex;align-items:center;gap:10px;
+    padding:0 28px;
+    border-bottom:1px solid var(--line);
+    background:rgba(16,0,43,.4);
+    position:sticky;top:var(--nav-h);z-index:40;backdrop-filter:blur(10px);
+  }
+  .tab{
+    height:38px;padding:0 18px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:9px;
+    border:1px solid var(--line);background:var(--surface);
+    color:var(--text-mut);font-size:14px;font-weight:500;transition:.18s;
+  }
+  .tab:hover{border-color:var(--purple);color:var(--text)}
+  .tab .cnt{
+    font-family:"JetBrains Mono";font-size:12px;font-weight:700;
+    padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-mut);
+  }
+  .tab.active{
+    background:linear-gradient(135deg,var(--purple-glow),var(--purple));
+    border-color:transparent;color:#fff;box-shadow:0 0 18px rgba(123,44,191,.5);
+  }
+  .tab.active .cnt{background:rgba(255,255,255,.22);color:#fff}
+  .tab .led{width:8px;height:8px;border-radius:50%}
+  .tab-buy .led{background:var(--green);box-shadow:0 0 7px var(--green)}
+  .tab-sell .led{background:var(--red);box-shadow:0 0 7px var(--red)}
+  .tab-all .led{background:var(--purple-bright);box-shadow:0 0 7px var(--purple-bright)}
+
+  /* ---------- TABLE ---------- */
+  main{padding:22px 28px 40px}
+  .table-wrap{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,var(--surface),rgba(16,0,43,.6));
+    box-shadow:0 14px 50px rgba(0,0,0,.4);
+  }
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:960px}
+  thead th{
+    position:sticky;top:0;
+    background:var(--surface-2);
+    font-family:"Kanit";font-weight:500;font-size:12.5px;letter-spacing:.4px;
+    color:var(--text-mut);text-align:left;
+    padding:15px 16px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  th.sortable{cursor:pointer;user-select:none;transition:.15s}
+  th.sortable:hover{color:var(--purple-bright)}
+  th .arrow{display:inline-block;margin-left:6px;opacity:.35;font-size:10px;transition:.15s}
+  th.sorted .arrow{opacity:1;color:var(--purple-bright)}
+  tbody td{padding:13px 16px;border-bottom:1px solid rgba(52,22,95,.5);font-size:14px;white-space:nowrap}
+  tbody tr{transition:.13s}
+  tbody tr:hover{background:rgba(123,44,191,.08)}
+  tbody tr:last-child td{border-bottom:none}
+  .col-idx{color:var(--text-faint);font-family:"JetBrains Mono";font-size:13px;width:46px}
+  .sym{display:flex;align-items:center;gap:11px}
+  .sym-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:"Kanit";font-weight:600;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--purple),var(--bg-2));border:1px solid var(--line)}
+  .sym-name{font-family:"Kanit";font-weight:600;font-size:14.5px}
+  .sym-full{font-size:11px;color:var(--text-faint);margin-top:1px}
+  .sig{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .sig-buy{background:rgba(52,199,123,.10);color:#5bc98e;border:1px solid rgba(52,199,123,.26)}
+  .sig-sell{background:rgba(224,86,93,.10);color:#e0787e;border:1px solid rgba(224,86,93,.26)}
+  .sig .led{width:7px;height:7px;border-radius:50%}
+  .sig-buy .led{background:#4cb985}
+  .sig-sell .led{background:#d76a70}
+  .price{font-family:"JetBrains Mono";font-size:14.5px;font-weight:500}
+  .chg{font-family:"JetBrains Mono";font-size:11.5px;margin-top:2px}
+  .chg.up{color:var(--green)} .chg.down{color:var(--red)}
+  .time{font-family:"JetBrains Mono";font-size:12.5px;color:var(--text-mut)}
+  .new-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-faint)}
+  .new-tag.fresh{color:var(--green)}
+  .new-tag.fresh .ndot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+  .spark{width:88px;height:30px;display:block}
+  .line-btn{
+    width:36px;height:36px;border-radius:10px;border:none;cursor:pointer;
+    background:var(--line-green);display:grid;place-items:center;transition:.16s;
+  }
+  .line-btn:hover{filter:brightness(1.1);box-shadow:0 0 14px rgba(6,199,85,.5);transform:translateY(-1px)}
+  .line-btn:active{transform:scale(.92)}
+  .line-btn.sent{background:var(--surface-2);cursor:default;box-shadow:none;transform:none}
+  .line-btn svg{width:19px;height:19px;fill:#fff}
+  .empty{padding:60px;text-align:center;color:var(--text-faint)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    max-height:200px;
+    border-top:1px solid var(--line);
+    padding:26px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    background:rgba(16,0,43,.55);
+  }
+  .foot-brand{display:flex;align-items:center;gap:11px}
+  .foot-logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple-glow),var(--purple));font-family:"Kanit";font-weight:700;font-size:14px;color:#fff}
+  .foot-txt{font-size:12.5px;color:var(--text-faint);line-height:1.5}
+  .foot-txt b{color:var(--text-mut);font-weight:600}
+  .totop{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 18px;border-radius:11px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--text);
+    font-family:"IBM Plex Sans Thai";font-size:13px;font-weight:500;transition:.18s;
+  }
+  .totop:hover{border-color:var(--purple-bright);background:rgba(123,44,191,.16);box-shadow:0 0 16px rgba(123,44,191,.3)}
+  .totop svg{width:16px;height:16px}
+
+  /* notification toast (มุมขวาบน) */
+  .toast{position:fixed;top:96px;right:24px;transform:translateX(135%);
+    background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--line-green);
+    color:var(--text);padding:13px 14px;border-radius:13px;min-width:258px;max-width:320px;
+    box-shadow:0 14px 44px rgba(0,0,0,.5);display:flex;align-items:flex-start;gap:11px;z-index:99;
+    transition:transform .36s cubic-bezier(.2,.9,.3,1.2)}
+  .toast.show{transform:translateX(0)}
+  .toast-ico{width:34px;height:34px;border-radius:9px;background:var(--line-green);display:grid;place-items:center;flex-shrink:0}
+  .toast-ico svg{width:19px;height:19px;fill:#fff}
+  .toast-body{flex:1;line-height:1.35}
+  .toast-title{font-family:"Kanit";font-weight:600;font-size:13.5px}
+  .toast-msg{font-size:12px;color:var(--text-mut);margin-top:2px}
+  .toast-close{background:none;border:none;color:var(--text-faint);cursor:pointer;padding:1px;line-height:0;flex-shrink:0;transition:.15s}
+  .toast-close:hover{color:var(--text)}
+  .toast-close svg{width:15px;height:15px}
+
+  @media(max-width:680px){
+    nav{padding:0 16px} .tabbar{padding:0 16px;gap:7px;overflow-x:auto} main{padding:16px 12px}
+    .brand-sub{display:none} .tab{padding:0 13px;font-size:13px} footer{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="logo">฿</div>
+    <div>
+      <div class="brand-name">หุ้น<span>วอทช์</span></div>
+      <div class="brand-sub">Signal Dashboard</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="clock">
+      <div class="clock-label"><span class="dot"></span> ตอนนี้</div>
+      <div class="clock-time mono" id="clock">--/--/---- --:--</div>
+    </div>
+    <button class="btn" id="refreshBtn">
+      <svg id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+      รีเฟรช
+    </button>
+    <button class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      เข้าสู่ระบบ
+    </button>
+  </div>
+</nav>
+
+<div class="tabbar" id="tabbar">
+  <button class="tab tab-all active" data-filter="all"><span class="led"></span> ทั้งหมด <span class="cnt" id="cnt-all">0</span></button>
+  <button class="tab tab-buy" data-filter="buy"><span class="led"></span> สัญญาณซื้อ <span class="cnt" id="cnt-buy">0</span></button>
+  <button class="tab tab-sell" data-filter="sell"><span class="led"></span> สัญญาณขาย <span class="cnt" id="cnt-sell">0</span></button>
+</div>
+
+<main>
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-idx">#</th>
+            <th class="sortable" data-sort="symbol">Symbol <span class="arrow">↕</span></th>
+            <th>สัญญาณ</th>
+            <th class="sortable" data-sort="price">Price (THB) <span class="arrow">↕</span></th>
+            <th class="sortable" data-sort="latest">Latest update <span class="arrow">↕</span></th>
+            <th>New update</th>
+            <th>Graph</th>
+            <th>Send Line</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-brand">
+    <div class="foot-logo">฿</div>
+    <div class="foot-txt">
+      <b>หุ้นวอทช์</b> · แดชบอร์ดสัญญาณหุ้น<br>
+      ©2026 · ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน
+    </div>
+  </div>
+  <button class="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    ขึ้นบนสุด
+  </button>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.56 7.39 8.37 8.03.33.07.78.22.89.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.02.9.56s5.92-3.49 8.08-5.97C21.6 13.4 22 11.82 22 10.13 22 5.64 17.52 2 12 2z"/></svg></div>
+  <div class="toast-body">
+    <div class="toast-title">ส่งเข้า LINE สำเร็จ</div>
+    <div class="toast-msg" id="toastMsg">ส่งสัญญาณแล้ว</div>
+  </div>
+  <button class="toast-close" onclick="hideToast()" title="ปิด">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<script>
+// ---------- Mock data (ภายหลังเปลี่ยนเป็น fetch จาก API/n8n ได้) ----------
+const STOCKS = [
+  {symbol:"PTT",   full:"ปตท.",            sig:"buy",  price:34.50, chg:+1.92, latest:"21/06 10:32", min:6,  series:[31,32,31.5,33,32.5,34,34.5]},
+  {symbol:"AOT",   full:"ท่าอากาศยานไทย",  sig:"buy",  price:62.75, chg:+2.45, latest:"21/06 10:34", min:4,  series:[59,60,59.5,61,61.5,62,62.75]},
+  {symbol:"CPALL", full:"ซีพี ออลล์",       sig:"sell", price:52.00, chg:-1.42, latest:"21/06 10:30", min:8,  series:[55,54.5,54,53,53.5,52.5,52]},
+  {symbol:"KBANK", full:"กสิกรไทย",         sig:"buy",  price:148.5, chg:+0.85, latest:"21/06 10:35", min:1,  series:[145,146,145.5,147,146.5,148,148.5]},
+  {symbol:"SCB",   full:"เอสซีบี เอกซ์",     sig:"sell", price:118.0, chg:-0.42, latest:"21/06 10:28", min:11, series:[121,120,120.5,119,119.5,118.5,118]},
+  {symbol:"ADVANC",full:"แอดวานซ์ฯ",        sig:"buy",  price:285.0, chg:+1.06, latest:"21/06 10:33", min:5,  series:[279,281,280,282,283,284,285]},
+  {symbol:"GULF",  full:"กัลฟ์",            sig:"sell", price:48.25, chg:-2.03, latest:"21/06 10:26", min:13, series:[51,50.5,50,49.5,49,48.5,48.25]},
+  {symbol:"DELTA", full:"เดลต้าฯ",          sig:"buy",  price:112.5, chg:+3.21, latest:"21/06 10:35", min:1,  series:[104,106,105,108,110,111,112.5]},
+  {symbol:"BBL",   full:"กรุงเทพ",          sig:"sell", price:152.0, chg:-0.65, latest:"21/06 10:24", min:15, series:[155,154,154.5,153,153.5,152.5,152]},
+  {symbol:"SCC",   full:"ปูนซิเมนต์ไทย",     sig:"buy",  price:215.0, chg:+0.94, latest:"21/06 10:31", min:7,  series:[210,212,211,213,214,214.5,215]},
+  {symbol:"TRUE",  full:"ทรู คอร์ปฯ",        sig:"sell", price:10.20, chg:-1.91, latest:"21/06 10:22", min:18, series:[11,10.8,10.7,10.5,10.4,10.3,10.2]},
+  {symbol:"BDMS",  full:"กรุงเทพดุสิตฯ",     sig:"buy",  price:28.75, chg:+1.32, latest:"21/06 10:34", min:3,  series:[27,27.5,27.2,28,28.3,28.6,28.75]},
+  {symbol:"MINT",  full:"ไมเนอร์ฯ",          sig:"buy",  price:32.50, chg:+2.20, latest:"21/06 10:35", min:1,  series:[30,31,30.5,31.5,32,32.2,32.5]},
+  {symbol:"CRC",   full:"เซ็นทรัล รีเทล",    sig:"sell", price:38.00, chg:-1.04, latest:"21/06 10:20", min:21, series:[40,39.5,39.2,38.8,38.5,38.2,38]},
+];
+
+let activeFilter="all";
+let sortKey=null, sortDir=1;
+
+const tbody=document.getElementById("tbody");
+
+function sparkline(series, color){
+  const w=88,h=30,p=3;
+  const mn=Math.min(...series), mx=Math.max(...series), rng=(mx-mn)||1;
+  const pts=series.map((v,i)=>{
+    const x=p+(i*(w-2*p))/(series.length-1);
+    const y=h-p-((v-mn)/rng)*(h-2*p);
+    return [x,y];
+  });
+  const d=pts.map((pt,i)=>(i?"L":"M")+pt[0].toFixed(1)+" "+pt[1].toFixed(1)).join(" ");
+  const area=d+` L${(w-p).toFixed(1)} ${h-p} L${p} ${h-p} Z`;
+  const id="g"+Math.random().toString(36).slice(2,8);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${color}" stop-opacity=".35"/>
+      <stop offset="1" stop-color="${color}" stop-opacity="0"/>
+    </linearGradient></defs>
+    <path d="${area}" fill="url(#${id})"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function render(){
+  let rows=STOCKS.filter(s=>activeFilter==="all"||s.sig===activeFilter);
+  if(sortKey){
+    rows=[...rows].sort((a,b)=>{
+      let A,B;
+      if(sortKey==="symbol"){A=a.symbol;B=b.symbol;return A<B?-sortDir:A>B?sortDir:0;}
+      if(sortKey==="price"){A=a.price;B=b.price;}
+      if(sortKey==="latest"){A=a.min;B=b.min;} // min = นาทีที่ผ่านมา → น้อย = ใหม่กว่า
+      return (A-B)*sortDir;
+    });
+  }
+  if(!rows.length){tbody.innerHTML=`<tr><td colspan="8" class="empty">ไม่มีหุ้นในสัญญาณนี้</td></tr>`;return;}
+  tbody.innerHTML=rows.map((s,i)=>{
+    const c=s.sig==="buy"?"var(--green)":"var(--red)";
+    const fresh=s.min<=3;
+    return `<tr>
+      <td class="col-idx">${String(i+1).padStart(2,"0")}</td>
+      <td><div class="sym">
+        <div class="sym-badge">${s.symbol.slice(0,3)}</div>
+        <div><div class="sym-name">${s.symbol}</div><div class="sym-full">${s.full}</div></div>
+      </div></td>
+      <td><span class="sig sig-${s.sig}"><span class="led"></span>${s.sig==="buy"?"ซื้อ":"ขาย"}</span></td>
+      <td>
+        <div class="price">${s.price.toFixed(2)}</div>
+        <div class="chg ${s.chg>=0?'up':'down'}">${s.chg>=0?'▲':'▼'} ${Math.abs(s.chg).toFixed(2)}%</div>
+      </td>
+      <td><span class="time">${s.latest}</span></td>
+      <td><span class="new-tag ${fresh?'fresh':''}">${fresh?'<span class="ndot"></span>':''}${s.min} นาทีที่แล้ว</span></td>
+      <td>${sparkline(s.series,c)}</td>
+      <td><button class="line-btn" onclick="sendLine(this,'${s.symbol}')" title="ส่งเข้า LINE">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.56 7.39 8.37 8.03.33.07.78.22.89.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.02.9.56s5.92-3.49 8.08-5.97C21.6 13.4 22 11.82 22 10.13 22 5.64 17.52 2 12 2z"/></svg>
+      </button></td>
+    </tr>`;
+  }).join("");
+}
+
+// ---------- counts ----------
+function counts(){
+  document.getElementById("cnt-all").textContent=STOCKS.length;
+  document.getElementById("cnt-buy").textContent=STOCKS.filter(s=>s.sig==="buy").length;
+  document.getElementById("cnt-sell").textContent=STOCKS.filter(s=>s.sig==="sell").length;
+}
+
+// ---------- tabs ----------
+document.getElementById("tabbar").addEventListener("click",e=>{
+  const t=e.target.closest(".tab"); if(!t)return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  t.classList.add("active"); activeFilter=t.dataset.filter; render();
+});
+
+// ---------- sort ----------
+document.querySelectorAll("th.sortable").forEach(th=>{
+  th.addEventListener("click",()=>{
+    const k=th.dataset.sort;
+    if(sortKey===k){sortDir*=-1;}else{sortKey=k;sortDir=1;}
+    document.querySelectorAll("th.sortable").forEach(x=>{x.classList.remove("sorted");x.querySelector(".arrow").textContent="↕";});
+    th.classList.add("sorted"); th.querySelector(".arrow").textContent=sortDir>0?"↑":"↓";
+    render();
+  });
+});
+
+// ---------- send line ----------
+let toastTimer;
+function showToast(sym){
+  const toast=document.getElementById("toast");
+  document.getElementById("toastMsg").textContent=`ส่งสัญญาณหุ้น ${sym} แล้ว`;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+}
+function hideToast(){clearTimeout(toastTimer);document.getElementById("toast").classList.remove("show");}
+function sendLine(btn,sym){
+  if(btn.classList.contains("sent"))return;
+  btn.classList.add("sent");
+  btn.innerHTML=`<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+  showToast(sym);
+}
+
+// ---------- refresh ----------
+document.getElementById("refreshBtn").addEventListener("click",()=>{
+  render();
+});
+
+// ---------- clock ----------
+function tick(){
+  const d=new Date();
+  const p=n=>String(n).padStart(2,"0");
+  document.getElementById("clock").textContent=`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+tick();setInterval(tick,1000*30);
+
+counts();render();
+</script>
+</body>
+</html>
