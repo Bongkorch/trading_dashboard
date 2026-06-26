@@ -9,22 +9,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0118;
-    --bg-2:#10002b;
-    --surface:#190a36;
-    --surface-2:#1f0d44;
-    --line:#34165f;
-    --purple:#5a189a;
-    --purple-bright:#9d4edd;
-    --purple-glow:#7b2cbf;
-    --green:#2bf598;
-    --green-dim:rgba(43,245,152,.14);
-    --red:#ff476f;
-    --red-dim:rgba(255,71,111,.14);
-    --line-green:#06c755;
-    --text:#ece4fb;
-    --text-mut:#9d8bc4;
-    --text-faint:#6b5a8f;
+    --bg:#0b1220;
+    --bg-2:#0f1b2e;
+    --surface:#141f33;
+    --surface-2:#1a2740;
+    --line:#263248;
+    --accent:#2563eb;
+    --accent-bright:#60a5fa;
+    --accent-glow:#3b82f6;
+    --green:#34d399;
+    --green-dim:rgba(52,211,153,.14);
+    --red:#f87171;
+    --red-dim:rgba(248,113,113,.14);
+    --line-green:#16a34a;
+    --text:#e6ebf2;
+    --text-mut:#8fa0b8;
+    --text-faint:#5e6f88;
     --nav-h:80px;
     --tab-h:60px;
   }
@@ -32,8 +32,8 @@
   html{scroll-behavior:smooth}
   body{
     background:
-      radial-gradient(1100px 500px at 80% -10%, rgba(90,24,154,.22), transparent 60%),
-      radial-gradient(900px 600px at -5% 110%, rgba(123,44,191,.12), transparent 55%),
+      radial-gradient(1100px 500px at 80% -10%, rgba(37,99,235,.22), transparent 60%),
+      radial-gradient(900px 600px at -5% 110%, rgba(59,130,246,.12), transparent 55%),
       var(--bg);
     color:var(--text);
     font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
@@ -56,17 +56,16 @@
   .logo{
     width:46px;height:46px;border-radius:13px;
     display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--purple-glow),var(--purple));
-    box-shadow:0 0 22px rgba(123,44,191,.55), inset 0 1px 0 rgba(255,255,255,.25);
+    background:linear-gradient(135deg,var(--accent-glow),var(--accent));
     font-family:"Kanit";font-weight:700;font-size:20px;color:#fff;
   }
   .brand-name{font-family:"Kanit";font-weight:600;font-size:21px;letter-spacing:.3px;line-height:1}
-  .brand-name span{color:var(--purple-bright)}
+  .brand-name span{color:var(--accent-bright)}
   .brand-sub{font-size:11px;color:var(--text-faint);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px}
   .nav-right{display:flex;align-items:center;gap:16px}
   .clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
   .clock-label{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-faint);letter-spacing:1.5px;text-transform:uppercase}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
   .clock-time{font-size:15px;font-weight:500;color:var(--text)}
   .btn{
@@ -75,68 +74,65 @@
     background:transparent;color:var(--text);display:inline-flex;align-items:center;gap:7px;
     transition:.18s;
   }
-  .btn:hover{border-color:var(--purple-bright);background:rgba(123,44,191,.14)}
+  .btn:hover{border-color:var(--accent-bright);background:rgba(59,130,246,.14)}
   .btn svg{width:15px;height:15px}
-  .btn-primary{background:linear-gradient(135deg,var(--purple-glow),var(--purple));border-color:transparent;box-shadow:0 4px 16px rgba(90,24,154,.45)}
-  .btn-primary:hover{filter:brightness(1.12);background:linear-gradient(135deg,var(--purple-glow),var(--purple))}
+  .btn-primary{background:linear-gradient(135deg,var(--accent-glow),var(--accent));border-color:transparent;box-shadow:0 4px 16px rgba(37,99,235,.45)}
+  .btn-primary:hover{filter:brightness(1.12);background:linear-gradient(135deg,var(--accent-glow),var(--accent))}
 
   /* ---------- TABS ---------- */
   .tabbar{
-    height:var(--tab-h);
-    display:flex;align-items:center;gap:10px;
-    padding:0 28px;
+    height:auto;
+    display:flex;align-items:stretch;gap:16px;
+    padding:20px 28px;
     border-bottom:1px solid var(--line);
     background:rgba(16,0,43,.4);
     position:sticky;top:var(--nav-h);z-index:40;backdrop-filter:blur(10px);
   }
   .tab{
-    height:38px;padding:0 18px;border-radius:999px;cursor:pointer;
-    display:flex;align-items:center;gap:9px;
+    flex:1;min-width:160px;padding:18px 24px;border-radius:16px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
     border:1px solid var(--line);background:var(--surface);
-    color:var(--text-mut);font-size:14px;font-weight:500;transition:.18s;
+    color:var(--text-mut);transition:.18s;
   }
-  .tab:hover{border-color:var(--purple);color:var(--text)}
+  .tab:hover{border-color:var(--accent);color:var(--text)}
+  .tab-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
   .tab .cnt{
-    font-family:"JetBrains Mono";font-size:12px;font-weight:700;
-    padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-mut);
+    font-family:"JetBrains Mono";font-size:32px;font-weight:700;color:var(--text);
   }
   .tab.active{
-    background:linear-gradient(135deg,var(--purple-glow),var(--purple));
-    border-color:transparent;color:#fff;box-shadow:0 0 18px rgba(123,44,191,.5);
+    background:var(--surface);color:var(--text);
   }
-  .tab.active .cnt{background:rgba(255,255,255,.22);color:#fff}
-  .tab .led{width:8px;height:8px;border-radius:50%}
-  .tab-buy .led{background:var(--green);box-shadow:0 0 7px var(--green)}
-  .tab-sell .led{background:var(--red);box-shadow:0 0 7px var(--red)}
-  .tab-all .led{background:var(--purple-bright);box-shadow:0 0 7px var(--purple-bright)}
+  .tab-all.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .tab-buy.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+  .tab-sell.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .tab .led{width:9px;height:9px;border-radius:50%}
+  .tab-buy .led{background:var(--green)}
+  .tab-sell .led{background:var(--red)}
+  .tab-all .led{background:var(--accent)}
+  .tab-buy .cnt{color:var(--green)}
+  .tab-sell .cnt{color:var(--red)}
 
   /* ---------- TABLE ---------- */
   main{padding:22px 28px 40px}
-  .table-wrap{
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(180deg,var(--surface),rgba(16,0,43,.6));
-    box-shadow:0 14px 50px rgba(0,0,0,.4);
-  }
+  .table-wrap{overflow:hidden}
   .table-scroll{overflow-x:auto}
   table{width:100%;border-collapse:collapse;min-width:960px}
   thead th{
     position:sticky;top:0;
-    background:var(--surface-2);
     font-family:"Kanit";font-weight:500;font-size:12.5px;letter-spacing:.4px;
     color:var(--text-mut);text-align:left;
-    padding:15px 16px;border-bottom:1px solid var(--line);white-space:nowrap;
+    padding:15px 16px;white-space:nowrap;
   }
   th.sortable{cursor:pointer;user-select:none;transition:.15s}
-  th.sortable:hover{color:var(--purple-bright)}
-  th .arrow{display:inline-block;margin-left:6px;opacity:.35;font-size:10px;transition:.15s}
-  th.sorted .arrow{opacity:1;color:var(--purple-bright)}
-  tbody td{padding:13px 16px;border-bottom:1px solid rgba(52,22,95,.5);font-size:14px;white-space:nowrap}
+  th.sortable:hover{color:var(--accent-bright)}
+  th .arrow{display:inline-block;margin-left:6px;opacity:.55;font-size:14px;font-weight:700;transition:.15s}
+  th.sorted .arrow{opacity:1;color:var(--accent-bright);font-size:16px}
+  tbody td{padding:13px 16px;font-size:14px;white-space:nowrap}
   tbody tr{transition:.13s}
-  tbody tr:hover{background:rgba(123,44,191,.08)}
-  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(59,130,246,.08)}
   .col-idx{color:var(--text-faint);font-family:"JetBrains Mono";font-size:13px;width:46px}
   .sym{display:flex;align-items:center;gap:11px}
-  .sym-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:"Kanit";font-weight:600;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--purple),var(--bg-2));border:1px solid var(--line)}
+  .sym-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:"Kanit";font-weight:600;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--bg-2));border:1px solid var(--line)}
   .sym-name{font-family:"Kanit";font-weight:600;font-size:14.5px}
   .sym-full{font-size:11px;color:var(--text-faint);margin-top:1px}
   .sig{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
@@ -151,8 +147,14 @@
   .time{font-family:"JetBrains Mono";font-size:12.5px;color:var(--text-mut)}
   .new-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-faint)}
   .new-tag.fresh{color:var(--green)}
-  .new-tag.fresh .ndot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-  .spark{width:88px;height:30px;display:block}
+  .new-tag.fresh .ndot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .graph-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(59,130,246,.10);color:var(--accent-bright);
+    font-family:"IBM Plex Sans Thai";font-size:12.5px;font-weight:600;cursor:pointer;transition:.16s;
+  }
+  .graph-btn:hover{border-color:var(--accent-bright);background:rgba(59,130,246,.22);box-shadow:0 0 14px rgba(59,130,246,.3)}
+  .graph-btn svg{width:14px;height:14px}
   .line-btn{
     width:36px;height:36px;border-radius:10px;border:none;cursor:pointer;
     background:var(--line-green);display:grid;place-items:center;transition:.16s;
@@ -172,16 +174,21 @@
     background:rgba(16,0,43,.55);
   }
   .foot-brand{display:flex;align-items:center;gap:11px}
-  .foot-logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple-glow),var(--purple));font-family:"Kanit";font-weight:700;font-size:14px;color:#fff}
+  .foot-logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-glow),var(--accent));font-family:"Kanit";font-weight:700;font-size:14px;color:#fff}
   .foot-txt{font-size:12.5px;color:var(--text-faint);line-height:1.5}
   .foot-txt b{color:var(--text-mut);font-weight:600}
   .totop{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:11px 18px;border-radius:11px;cursor:pointer;
+    position:fixed;right:28px;bottom:28px;z-index:60;
+    display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+    padding:14px 16px;border-radius:11px;cursor:pointer;
     border:1px solid var(--line);background:var(--surface);color:var(--text);
-    font-family:"IBM Plex Sans Thai";font-size:13px;font-weight:500;transition:.18s;
+    font-family:"IBM Plex Sans Thai";font-size:13px;font-weight:500;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);
+    opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+    transition:opacity .6s ease,visibility .6s ease,transform .6s ease;
   }
-  .totop:hover{border-color:var(--purple-bright);background:rgba(123,44,191,.16);box-shadow:0 0 16px rgba(123,44,191,.3)}
+  .totop.show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+  .totop:hover{border-color:var(--accent);background:rgba(59,130,246,.16);box-shadow:0 0 16px rgba(59,130,246,.3)}
   .totop svg{width:16px;height:16px}
 
   /* notification toast (มุมขวาบน) */
@@ -200,9 +207,38 @@
   .toast-close:hover{color:var(--text)}
   .toast-close svg{width:15px;height:15px}
 
+  /* chart modal */
+  .chart-overlay{position:fixed;inset:0;background:rgba(5,0,15,.72);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;z-index:200;padding:24px}
+  .chart-overlay.show{display:flex}
+  .chart-modal{width:min(960px,100%);max-height:92vh;overflow-y:auto;
+    background:linear-gradient(180deg,var(--surface),rgba(16,0,43,.9));
+    border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .chart-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:18px 22px;border-bottom:1px solid var(--line)}
+  .chart-head-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .chart-dot{width:11px;height:11px;border-radius:50%;background:var(--accent-bright)}
+  .chart-sym{font-family:"Kanit";font-weight:700;font-size:19px;color:var(--accent-bright)}
+  .chart-sep{color:var(--text-faint)}
+  .chart-status{font-size:14px;font-weight:600}
+  .chart-close{background:none;border:none;color:var(--text-mut);cursor:pointer;padding:4px;flex-shrink:0;transition:.15s}
+  .chart-close:hover{color:var(--text)}
+  .chart-close svg{width:20px;height:20px}
+  .chart-body{padding:20px 22px 26px}
+  .cdc-box{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(59,130,246,.06);margin-bottom:18px}
+  .cdc-title{font-size:13px;font-weight:600;color:var(--text-mut);margin-bottom:9px}
+  .cdc-rules{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--text-mut)}
+  .cdc-rules .sw{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+  .chart-section-title{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 8px}
+  .chart-legend-row{display:flex;gap:18px;font-size:12px;color:var(--text-mut);margin-bottom:8px;flex-wrap:wrap}
+  .chart-legend-row .sw{width:8px;height:8px;display:inline-block;margin-right:6px;border-radius:50%;vertical-align:middle}
+  .chart-legend-row .line-sw{width:16px;height:2px;display:inline-block;margin-right:6px;vertical-align:middle}
+  .chart-canvas-wrap{width:100%;height:280px;background:rgba(10,1,24,.4);border:1px solid var(--line);border-radius:10px;padding:6px}
+  .chart-canvas-wrap canvas{width:100%;height:100%;display:block}
+
   @media(max-width:680px){
-    nav{padding:0 16px} .tabbar{padding:0 16px;gap:7px;overflow-x:auto} main{padding:16px 12px}
-    .brand-sub{display:none} .tab{padding:0 13px;font-size:13px} footer{flex-direction:column;align-items:flex-start}
+    nav{padding:0 16px} .tabbar{padding:12px 16px;gap:10px;overflow-x:auto} main{padding:16px 12px}
+    .brand-sub{display:none} .tab{padding:14px 16px;min-width:120px} .tab .cnt{font-size:24px} footer{flex-direction:column;align-items:flex-start}
   }
 </style>
 </head>
@@ -233,9 +269,18 @@
 </nav>
 
 <div class="tabbar" id="tabbar">
-  <button class="tab tab-all active" data-filter="all"><span class="led"></span> ทั้งหมด <span class="cnt" id="cnt-all">0</span></button>
-  <button class="tab tab-buy" data-filter="buy"><span class="led"></span> สัญญาณซื้อ <span class="cnt" id="cnt-buy">0</span></button>
-  <button class="tab tab-sell" data-filter="sell"><span class="led"></span> สัญญาณขาย <span class="cnt" id="cnt-sell">0</span></button>
+  <button class="tab tab-all active" data-filter="all">
+    <span class="tab-label"><span class="led"></span> All</span>
+    <span class="cnt" id="cnt-all">0</span>
+  </button>
+  <button class="tab tab-buy" data-filter="buy">
+    <span class="tab-label"><span class="led"></span> Buy</span>
+    <span class="cnt" id="cnt-buy">0</span>
+  </button>
+  <button class="tab tab-sell" data-filter="sell">
+    <span class="tab-label"><span class="led"></span> Sell</span>
+    <span class="cnt" id="cnt-sell">0</span>
+  </button>
 </div>
 
 <main>
@@ -268,9 +313,9 @@
       ©2026 · ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน
     </div>
   </div>
-  <button class="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <button class="totop" id="totopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    ขึ้นบนสุด
+    Scroll to top
   </button>
 </footer>
 
@@ -285,50 +330,73 @@
   </button>
 </div>
 
+<div class="chart-overlay" id="chartOverlay">
+  <div class="chart-modal">
+    <div class="chart-head">
+      <div class="chart-head-left">
+        <span class="chart-dot"></span>
+        <span class="chart-sym" id="chartSym">—</span>
+        <span class="chart-sep">—</span>
+        <span class="chart-status" id="chartStatus"></span>
+      </div>
+      <button class="chart-close" id="chartClose" title="ปิด">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chart-body">
+      <div class="cdc-box">
+        <div class="cdc-title">🎨 CDC Color (ลุงโฉลก):</div>
+        <div class="cdc-rules">
+          <span><span class="sw" style="background:#2bf598"></span>GREEN = EMA12 &gt; EMA26 + Close &gt; Open</span>
+          <span><span class="sw" style="background:#ff476f"></span>RED = EMA12 &lt; EMA26 + Close &lt; Open</span>
+          <span><span class="sw" style="background:#f5c84b"></span>YELLOW = EMA12 &gt; EMA26 + Close &lt; Open</span>
+          <span><span class="sw" style="background:#ff9d4d"></span>ORANGE = EMA12 &lt; EMA26 + Close &gt; Open</span>
+        </div>
+      </div>
+
+      <div class="chart-section-title">📈 CDC Candlestick + EMA12 🔴 + EMA26 🔵 + Signal</div>
+      <div class="chart-legend-row">
+        <span><span class="sw" style="background:#2bf598"></span>BUY</span>
+        <span><span class="sw" style="background:#ff476f"></span>SELL</span>
+        <span><span class="line-sw" style="background:#ff476f"></span>EMA12</span>
+        <span><span class="line-sw" style="background:#3a86ff"></span>EMA26</span>
+      </div>
+      <div class="chart-canvas-wrap"><canvas id="priceCanvas"></canvas></div>
+
+      <div class="chart-section-title">📊 MACD Histogram + Signal Line</div>
+      <div class="chart-legend-row">
+        <span><span class="sw" style="background:#ff476f"></span>MACD</span>
+        <span><span class="sw" style="background:#3a86ff"></span>Signal</span>
+        <span><span class="sw" style="background:#2bf598;border-radius:2px"></span>Histogram</span>
+      </div>
+      <div class="chart-canvas-wrap"><canvas id="macdCanvas"></canvas></div>
+    </div>
+  </div>
+</div>
+
 <script>
 // ---------- Mock data (ภายหลังเปลี่ยนเป็น fetch จาก API/n8n ได้) ----------
 const STOCKS = [
-  {symbol:"PTT",   full:"ปตท.",            sig:"buy",  price:34.50, chg:+1.92, latest:"21/06 10:32", min:6,  series:[31,32,31.5,33,32.5,34,34.5]},
-  {symbol:"AOT",   full:"ท่าอากาศยานไทย",  sig:"buy",  price:62.75, chg:+2.45, latest:"21/06 10:34", min:4,  series:[59,60,59.5,61,61.5,62,62.75]},
-  {symbol:"CPALL", full:"ซีพี ออลล์",       sig:"sell", price:52.00, chg:-1.42, latest:"21/06 10:30", min:8,  series:[55,54.5,54,53,53.5,52.5,52]},
-  {symbol:"KBANK", full:"กสิกรไทย",         sig:"buy",  price:148.5, chg:+0.85, latest:"21/06 10:35", min:1,  series:[145,146,145.5,147,146.5,148,148.5]},
-  {symbol:"SCB",   full:"เอสซีบี เอกซ์",     sig:"sell", price:118.0, chg:-0.42, latest:"21/06 10:28", min:11, series:[121,120,120.5,119,119.5,118.5,118]},
-  {symbol:"ADVANC",full:"แอดวานซ์ฯ",        sig:"buy",  price:285.0, chg:+1.06, latest:"21/06 10:33", min:5,  series:[279,281,280,282,283,284,285]},
-  {symbol:"GULF",  full:"กัลฟ์",            sig:"sell", price:48.25, chg:-2.03, latest:"21/06 10:26", min:13, series:[51,50.5,50,49.5,49,48.5,48.25]},
-  {symbol:"DELTA", full:"เดลต้าฯ",          sig:"buy",  price:112.5, chg:+3.21, latest:"21/06 10:35", min:1,  series:[104,106,105,108,110,111,112.5]},
-  {symbol:"BBL",   full:"กรุงเทพ",          sig:"sell", price:152.0, chg:-0.65, latest:"21/06 10:24", min:15, series:[155,154,154.5,153,153.5,152.5,152]},
-  {symbol:"SCC",   full:"ปูนซิเมนต์ไทย",     sig:"buy",  price:215.0, chg:+0.94, latest:"21/06 10:31", min:7,  series:[210,212,211,213,214,214.5,215]},
-  {symbol:"TRUE",  full:"ทรู คอร์ปฯ",        sig:"sell", price:10.20, chg:-1.91, latest:"21/06 10:22", min:18, series:[11,10.8,10.7,10.5,10.4,10.3,10.2]},
-  {symbol:"BDMS",  full:"กรุงเทพดุสิตฯ",     sig:"buy",  price:28.75, chg:+1.32, latest:"21/06 10:34", min:3,  series:[27,27.5,27.2,28,28.3,28.6,28.75]},
-  {symbol:"MINT",  full:"ไมเนอร์ฯ",          sig:"buy",  price:32.50, chg:+2.20, latest:"21/06 10:35", min:1,  series:[30,31,30.5,31.5,32,32.2,32.5]},
-  {symbol:"CRC",   full:"เซ็นทรัล รีเทล",    sig:"sell", price:38.00, chg:-1.04, latest:"21/06 10:20", min:21, series:[40,39.5,39.2,38.8,38.5,38.2,38]},
+  {symbol:"PTT",   full:"ปตท.",            sig:"buy",  price:34.50, chg:+1.92, latest:"21/06 10:32", min:6},
+  {symbol:"AOT",   full:"ท่าอากาศยานไทย",  sig:"buy",  price:62.75, chg:+2.45, latest:"21/06 10:34", min:4},
+  {symbol:"CPALL", full:"ซีพี ออลล์",       sig:"sell", price:52.00, chg:-1.42, latest:"21/06 10:30", min:8},
+  {symbol:"KBANK", full:"กสิกรไทย",         sig:"buy",  price:148.5, chg:+0.85, latest:"21/06 10:35", min:1},
+  {symbol:"SCB",   full:"เอสซีบี เอกซ์",     sig:"sell", price:118.0, chg:-0.42, latest:"21/06 10:28", min:11},
+  {symbol:"ADVANC",full:"แอดวานซ์ฯ",        sig:"buy",  price:285.0, chg:+1.06, latest:"21/06 10:33", min:5},
+  {symbol:"GULF",  full:"กัลฟ์",            sig:"sell", price:48.25, chg:-2.03, latest:"21/06 10:26", min:13},
+  {symbol:"DELTA", full:"เดลต้าฯ",          sig:"buy",  price:112.5, chg:+3.21, latest:"21/06 10:35", min:1},
+  {symbol:"BBL",   full:"กรุงเทพ",          sig:"sell", price:152.0, chg:-0.65, latest:"21/06 10:24", min:15},
+  {symbol:"SCC",   full:"ปูนซิเมนต์ไทย",     sig:"buy",  price:215.0, chg:+0.94, latest:"21/06 10:31", min:7},
+  {symbol:"TRUE",  full:"ทรู คอร์ปฯ",        sig:"sell", price:10.20, chg:-1.91, latest:"21/06 10:22", min:18},
+  {symbol:"BDMS",  full:"กรุงเทพดุสิตฯ",     sig:"buy",  price:28.75, chg:+1.32, latest:"21/06 10:34", min:3},
+  {symbol:"MINT",  full:"ไมเนอร์ฯ",          sig:"buy",  price:32.50, chg:+2.20, latest:"21/06 10:35", min:1},
+  {symbol:"CRC",   full:"เซ็นทรัล รีเทล",    sig:"sell", price:38.00, chg:-1.04, latest:"21/06 10:20", min:21},
 ];
 
 let activeFilter="all";
 let sortKey=null, sortDir=1;
 
 const tbody=document.getElementById("tbody");
-
-function sparkline(series, color){
-  const w=88,h=30,p=3;
-  const mn=Math.min(...series), mx=Math.max(...series), rng=(mx-mn)||1;
-  const pts=series.map((v,i)=>{
-    const x=p+(i*(w-2*p))/(series.length-1);
-    const y=h-p-((v-mn)/rng)*(h-2*p);
-    return [x,y];
-  });
-  const d=pts.map((pt,i)=>(i?"L":"M")+pt[0].toFixed(1)+" "+pt[1].toFixed(1)).join(" ");
-  const area=d+` L${(w-p).toFixed(1)} ${h-p} L${p} ${h-p} Z`;
-  const id="g"+Math.random().toString(36).slice(2,8);
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${color}" stop-opacity=".35"/>
-      <stop offset="1" stop-color="${color}" stop-opacity="0"/>
-    </linearGradient></defs>
-    <path d="${area}" fill="url(#${id})"/>
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`;
-}
 
 function render(){
   let rows=STOCKS.filter(s=>activeFilter==="all"||s.sig===activeFilter);
@@ -343,22 +411,24 @@ function render(){
   }
   if(!rows.length){tbody.innerHTML=`<tr><td colspan="8" class="empty">ไม่มีหุ้นในสัญญาณนี้</td></tr>`;return;}
   tbody.innerHTML=rows.map((s,i)=>{
-    const c=s.sig==="buy"?"var(--green)":"var(--red)";
     const fresh=s.min<=3;
     return `<tr>
       <td class="col-idx">${String(i+1).padStart(2,"0")}</td>
       <td><div class="sym">
-        <div class="sym-badge">${s.symbol.slice(0,3)}</div>
+        
         <div><div class="sym-name">${s.symbol}</div><div class="sym-full">${s.full}</div></div>
       </div></td>
       <td><span class="sig sig-${s.sig}"><span class="led"></span>${s.sig==="buy"?"ซื้อ":"ขาย"}</span></td>
       <td>
         <div class="price">${s.price.toFixed(2)}</div>
-        <div class="chg ${s.chg>=0?'up':'down'}">${s.chg>=0?'▲':'▼'} ${Math.abs(s.chg).toFixed(2)}%</div>
+        <!--<div class="chg ${s.chg>=0?'up':'down'}">${s.chg>=0?'▲':'▼'} ${Math.abs(s.chg).toFixed(2)}%</div>-->
       </td>
       <td><span class="time">${s.latest}</span></td>
       <td><span class="new-tag ${fresh?'fresh':''}">${fresh?'<span class="ndot"></span>':''}${s.min} นาทีที่แล้ว</span></td>
-      <td>${sparkline(s.series,c)}</td>
+      <td><button class="graph-btn" onclick="openChart('${s.symbol}')" title="ดูกราฟ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        กราฟ
+      </button></td>
       <td><button class="line-btn" onclick="sendLine(this,'${s.symbol}')" title="ส่งเข้า LINE">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.56 7.39 8.37 8.03.33.07.78.22.89.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.02.9.56s5.92-3.49 8.08-5.97C21.6 13.4 22 11.82 22 10.13 22 5.64 17.52 2 12 2z"/></svg>
       </button></td>
@@ -413,6 +483,14 @@ document.getElementById("refreshBtn").addEventListener("click",()=>{
   render();
 });
 
+// ---------- scroll to top button ----------
+const totopBtn=document.getElementById("totopBtn");
+const tableWrap=document.querySelector(".table-wrap");
+window.addEventListener("scroll",()=>{
+  const showAt=tableWrap.offsetTop+200;
+  totopBtn.classList.toggle("show",window.scrollY>showAt);
+});
+
 // ---------- clock ----------
 function tick(){
   const d=new Date();
@@ -420,6 +498,184 @@ function tick(){
   document.getElementById("clock").textContent=`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 tick();setInterval(tick,1000*30);
+
+// ---------- chart modal ----------
+function seedRand(str){
+  let h=1779033703^str.length;
+  for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+  return function(){
+    h=Math.imul(h^h>>>16,2246822519);h=Math.imul(h^h>>>13,3266489917);h^=h>>>16;
+    return (h>>>0)/4294967296;
+  };
+}
+function genOHLC(sym,endPrice,n){
+  const rnd=seedRand(sym);
+  const closes=[endPrice];
+  for(let i=1;i<n;i++){
+    const prev=closes[closes.length-1];
+    const change=(rnd()-0.47)*prev*0.06;
+    closes.push(Math.max(1,prev-change));
+  }
+  closes.reverse();
+  closes[closes.length-1]=endPrice;
+  const bars=[];
+  const now=new Date();
+  for(let i=0;i<n;i++){
+    const close=closes[i];
+    const open=i===0?close*(1-0.015):closes[i-1];
+    const hi=Math.max(open,close)*(1+rnd()*0.02);
+    const lo=Math.min(open,close)*(1-rnd()*0.02);
+    const d=new Date(now); d.setMonth(d.getMonth()-(n-1-i));
+    bars.push({date:d,open,high:hi,low:lo,close});
+  }
+  return bars;
+}
+function emaArr(values,period){
+  const k=2/(period+1);
+  let prev; const out=[];
+  values.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);out.push(prev);});
+  return out;
+}
+function macdCalc(closes){
+  const fast=emaArr(closes,12), slow=emaArr(closes,26);
+  const macdLine=closes.map((_,i)=>fast[i]-slow[i]);
+  const signal=emaArr(macdLine,9);
+  const hist=macdLine.map((v,i)=>v-signal[i]);
+  return {fast,slow,macdLine,signal,hist};
+}
+
+const CDC={green:"#34d399",red:"#f87171",yellow:"#f5c84b",orange:"#ff9d4d"};
+const chartCache=new Map();
+function getChartData(stock){
+  if(chartCache.has(stock.symbol))return chartCache.get(stock.symbol);
+  const bars=genOHLC(stock.symbol,stock.price,60);
+  const data={bars,...macdCalc(bars.map(b=>b.close))};
+  chartCache.set(stock.symbol,data);
+  return data;
+}
+
+function setupCanvas(canvas){
+  const dpr=window.devicePixelRatio||1;
+  const rect=canvas.parentElement.getBoundingClientRect();
+  canvas.width=rect.width*dpr; canvas.height=rect.height*dpr;
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w:rect.width,h:rect.height};
+}
+function xLabels(ctx,bars,xOf,w,h,pad){
+  ctx.fillStyle="#6b5a8f";ctx.textAlign="center";ctx.textBaseline="top";
+  ctx.font="11px IBM Plex Sans Thai, sans-serif";
+  const every=Math.max(1,Math.ceil(bars.length/7));
+  bars.forEach((b,i)=>{
+    if(i%every===0)ctx.fillText(b.date.toLocaleDateString("en-US",{month:"short",year:"2-digit"}),xOf(i),h-pad.b+6);
+  });
+}
+function drawPriceChart(canvas,data){
+  const {ctx,w,h}=setupCanvas(canvas);
+  ctx.clearRect(0,0,w,h);
+  const {bars,fast,slow}=data;
+  const pad={l:8,r:46,t:10,b:24};
+  const plotW=w-pad.l-pad.r, plotH=h-pad.t-pad.b;
+  const allVals=bars.flatMap(b=>[b.high,b.low]).concat(fast,slow);
+  const mn=Math.min(...allVals), mx=Math.max(...allVals), rng=(mx-mn)||1;
+  const yOf=v=>pad.t+plotH-((v-mn)/rng)*plotH;
+  const n=bars.length;
+  const xOf=i=>pad.l+(i+0.5)*(plotW/n);
+
+  ctx.strokeStyle="rgba(255,255,255,.06)";ctx.fillStyle="#6b5a8f";
+  ctx.font="11px IBM Plex Sans Thai, sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";
+  for(let i=0;i<=5;i++){
+    const v=mn+rng*(i/5), y=yOf(v);
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+    ctx.fillText(v.toFixed(0),w-6,y);
+  }
+
+  const cw=Math.max(2,(plotW/n)*0.6);
+  let prevBull=fast[0]>slow[0];
+  bars.forEach((b,i)=>{
+    const bull=fast[i]>slow[i];
+    const color=bull?(b.close>=b.open?CDC.green:CDC.yellow):(b.close<b.open?CDC.red:CDC.orange);
+    const x=xOf(i);
+    ctx.strokeStyle=color;ctx.fillStyle=color;
+    ctx.beginPath();ctx.moveTo(x,yOf(b.high));ctx.lineTo(x,yOf(b.low));ctx.stroke();
+    const oy=yOf(b.open),cy=yOf(b.close);
+    ctx.fillRect(x-cw/2,Math.min(oy,cy),cw,Math.max(1,Math.abs(cy-oy)));
+    if(i>0&&bull!==prevBull){
+      ctx.fillStyle=bull?CDC.green:CDC.red;
+      ctx.beginPath();
+      if(bull){ctx.moveTo(x,yOf(b.low)+14);ctx.lineTo(x-6,yOf(b.low)+24);ctx.lineTo(x+6,yOf(b.low)+24);}
+      else{ctx.moveTo(x,yOf(b.high)-14);ctx.lineTo(x-6,yOf(b.high)-24);ctx.lineTo(x+6,yOf(b.high)-24);}
+      ctx.closePath();ctx.fill();
+    }
+    prevBull=bull;
+  });
+  const drawLine=(arr,color)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.beginPath();
+    arr.forEach((v,i)=>{const x=xOf(i),y=yOf(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.stroke();
+  };
+  drawLine(fast,"#ff476f");drawLine(slow,"#3a86ff");
+  xLabels(ctx,bars,xOf,w,h,pad);
+}
+function drawMACD(canvas,data){
+  const {ctx,w,h}=setupCanvas(canvas);
+  ctx.clearRect(0,0,w,h);
+  const {bars,macdLine,signal,hist}=data;
+  const pad={l:8,r:46,t:10,b:24};
+  const plotW=w-pad.l-pad.r, plotH=h-pad.t-pad.b;
+  const mx=Math.max(...macdLine.concat(signal,hist).map(Math.abs))||1;
+  const mn=-mx, rng=mx-mn;
+  const yOf=v=>pad.t+plotH-((v-mn)/rng)*plotH;
+  const n=bars.length;
+  const xOf=i=>pad.l+(i+0.5)*(plotW/n);
+
+  ctx.strokeStyle="rgba(255,255,255,.06)";ctx.fillStyle="#6b5a8f";
+  ctx.font="11px IBM Plex Sans Thai, sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";
+  [mn,0,mx].forEach(v=>{
+    const y=yOf(v);
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+    ctx.fillText(v.toFixed(1),w-6,y);
+  });
+  const cw=Math.max(2,(plotW/n)*0.6);
+  hist.forEach((v,i)=>{
+    const x=xOf(i),y0=yOf(0),y1=yOf(v);
+    ctx.fillStyle=v>=0?CDC.green:CDC.red;
+    ctx.fillRect(x-cw/2,Math.min(y0,y1),cw,Math.max(1,Math.abs(y1-y0)));
+  });
+  const drawLine=(arr,color)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.beginPath();
+    arr.forEach((v,i)=>{const x=xOf(i),y=yOf(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.stroke();
+  };
+  drawLine(macdLine,"#ff476f");drawLine(signal,"#3a86ff");
+  xLabels(ctx,bars,xOf,w,h,pad);
+}
+
+function renderChart(){
+  const sym=document.getElementById("chartSym").textContent;
+  const stock=STOCKS.find(s=>s.symbol===sym);
+  if(!stock)return;
+  const data=getChartData(stock);
+  drawPriceChart(document.getElementById("priceCanvas"),data);
+  drawMACD(document.getElementById("macdCanvas"),data);
+}
+function openChart(symbol){
+  const stock=STOCKS.find(s=>s.symbol===symbol);
+  if(!stock)return;
+  document.getElementById("chartSym").textContent=stock.symbol;
+  const statusEl=document.getElementById("chartStatus");
+  if(stock.sig==="buy"){statusEl.textContent="⚠ Ready to Buy";statusEl.style.color=CDC.green;}
+  else{statusEl.textContent="⚠ Ready to Sell";statusEl.style.color=CDC.red;}
+  document.getElementById("chartOverlay").classList.add("show");
+  requestAnimationFrame(renderChart);
+}
+function closeChart(){document.getElementById("chartOverlay").classList.remove("show");}
+document.getElementById("chartClose").addEventListener("click",closeChart);
+document.getElementById("chartOverlay").addEventListener("click",e=>{if(e.target.id==="chartOverlay")closeChart();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeChart();});
+window.addEventListener("resize",()=>{
+  if(document.getElementById("chartOverlay").classList.contains("show"))renderChart();
+});
 
 counts();render();
 </script>
